@@ -1,0 +1,430 @@
+.container {
+  width: 100%;
+  max-width: 1180px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Stepper */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: var(--bg-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step.active {
+  background-color: var(--primary-purple);
+  color: #ffffff;
+}
+
+.step-line {
+  width: 52px;
+  height: 2px;
+  background-color: #ffffff;
+}
+
+/* Layout Principal */
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Lado Esquerdo */
+.left-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.session-header {
+  background-color: var(--primary-purple);
+  padding: 10px 24px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.session-info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.seat-area {
+  background-color: var(--bg-card);
+  border-radius: 0 0 10px 10px;
+  padding: 24px 28px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+/* Mapa de Assentos */
+.seats-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 660px;
+}
+
+.row-number {
+  width: 24px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.row-seats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.row-empty {
+  height: 22px;
+}
+
+.seat {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--seat-available);
+  color: var(--bg-main);
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seat.selected {
+  background-color: var(--seat-selected);
+}
+
+.seat.wheelchair {
+  background-color: var(--seat-wheelchair);
+  border-radius: 2px;
+  color: #000000;
+}
+
+.seat.wheelchair.selected {
+  background-color: var(--seat-selected);
+}
+
+.seats-grid:not(.show-numbers) .seat-num {
+  display: none;
+}
+
+/* Tela */
+.screen-bar {
+  background-color: #9ca3af;
+  color: #000000;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 3px 0;
+  margin-bottom: 12px;
+}
+
+/* Aviso e Toggle */
+.notice-text {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.notice-text strong {
+  color: var(--text-primary);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-line);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 18px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #64748b;
+  border-radius: 20px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+input:checked + .slider {
+  background-color: var(--primary-purple);
+}
+
+input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+/* Legenda */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot.available { background-color: var(--seat-available); }
+.dot.selected { background-color: var(--seat-selected); }
+.dot.occupied { border: 1px solid #94a3b8; color: #94a3b8; }
+.dot.wheelchair { background-color: var(--seat-wheelchair); border-radius: 2px; color: #000000; }
+
+/* Lado Direito - Resumo */
+.right-panel {
+  background-color: var(--bg-card);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.summary-top h2 {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.trash-btn {
+  background: transparent;
+  color: var(--seat-available);
+  display: flex;
+  align-items: center;
+}
+
+.movie-card {
+  display: flex;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-line);
+}
+
+.movie-poster {
+  width: 112px;
+  height: 164px;
+  object-fit: cover;
+  border-radius: 4px;
+  background-color: #022c22;
+}
+
+.movie-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.movie-info h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tag-rating {
+  background-color: #64748b;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+.tag-purple {
+  background-color: #4c1d95;
+  color: #e9d5ff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.location-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.details-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #818cf8;
+  text-decoration: none;
+}
+
+.session-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-line);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.session-date-time {
+  display: flex;
+  gap: 14px;
+}
+
+.selected-list {
+  padding: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  min-height: 150px;
+}
+
+.seat-badge {
+  background-color: #0f2952;
+  color: var(--seat-selected);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.totals {
+  border-top: 1px solid var(--border-line);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+}
+
+.total-line.final {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.total-line.final span:last-child {
+  color: var(--seat-selected);
+}
+
+/* Rodapé */
+.bottom-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-voltar {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--text-primary);
+  padding: 13px 68px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.btn-ingressos {
+  background-color: var(--primary-purple);
+  color: var(--text-primary);
+  padding: 13px 68px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}

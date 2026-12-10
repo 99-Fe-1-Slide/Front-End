@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinema - Escolha de Assentos</title>
+  <link rel="stylesheet" href="../style/global.css">
+  <link rel="stylesheet" href="../style/style.css">
+</head>
+<body>
+
+  <main class="container">
+    <!-- Barra de etapas -->
+    <nav class="stepper">
+      <div class="step active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+    </nav>
+
+    <section class="main-content">
+      <!-- Lado Esquerdo -->
+      <div class="left-panel">
+        <header class="session-header">
+          <div class="session-info-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Cine Araújo Campo Limpo - SALA 1 - LASER</span>
+          </div>
+          <div class="session-info-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <span>TER 15/12</span>
+          </div>
+          <div class="session-info-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>18:30</span>
+          </div>
+        </header>
+
+        <div class="seat-area">
+          <div id="seatsGrid" class="seats-grid"></div>
+
+          <div>
+            <div class="screen-bar">Tela</div>
+
+            <p class="notice-text">
+              <strong>Atenção à Localização:</strong> Você está adquirindo um ingresso para uma sessão localizada no bairro Campo Limpo, em São Paulo. Antes de concluir a compra, verifique se essa localidade atende adequadamente à sua disponibilidade.
+            </p>
+
+            <div class="toggle-row">
+              <span>Exibir número dos assentos</span>
+              <label class="switch">
+                <input type="checkbox" id="toggleNumbers">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="legend">
+              <div class="legend-item">
+                <span class="dot available"></span>
+                <span>Disponível</span>
+              </div>
+              <div class="legend-item">
+                <span class="dot selected"></span>
+                <span>Selecionado</span>
+              </div>
+              <div class="legend-item">
+                <span class="dot occupied">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+                </span>
+                <span>Ocupado</span>
+              </div>
+              <div class="legend-item">
+                <span class="dot wheelchair">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="5" r="2"/><path d="M10 9v6h6l2 5"/><path d="M14 15a5 5 0 1 1-6-4.9"/></svg>
+                </span>
+                <span>Cadeirante</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lado Direito -->
+      <aside class="right-panel">
+        <div>
+          <div class="summary-top">
+            <h2>RESUMO DO PEDIDO</h2>
+            <button class="trash-btn" id="clearBtn" title="Limpar seleção">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+
+          <div class="movie-card">
+            <img src="../assets/poster.png" alt="Vingadores: Doomsday" class="movie-poster">
+            <div class="movie-info">
+              <h3>Vingadores: Doomsday</h3>
+              <div class="tags">
+                <span class="tag-rating">?</span>
+                <span class="tag-purple">LASER</span>
+                <span class="tag-purple">DUBLADO</span>
+              </div>
+              <p class="location-text">
+                Cine Araújo Campo Limpo<br>
+                São Paulo
+              </p>
+              <a href="#" class="details-link">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                Ver detalhes
+              </a>
+            </div>
+          </div>
+
+          <div class="session-details">
+            <span>Sala 1 - Laser</span>
+            <div class="session-date-time">
+              <span>TER 15/12</span>
+              <span>18:30</span>
+            </div>
+          </div>
+
+          <div id="selectedList" class="selected-list"></div>
+        </div>
+
+        <div class="totals">
+          <div class="total-line">
+            <span>Itens</span>
+            <span id="itemsCount">0</span>
+          </div>
+          <div class="total-line">
+            <span>Total taxa</span>
+            <span id="taxTotal">R$ 0,00</span>
+          </div>
+          <div class="total-line final">
+            <span>TOTAL</span>
+            <span id="grandTotal">R$ 0,00</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="bottom-actions">
+      <button class="btn-voltar">Voltar</button>
+      <button class="btn-ingressos">Ingressos</button>
+    </footer>
+  </main>
+
+  <script>
+    const seatsGrid = document.getElementById('seatsGrid');
+    const toggleNumbers = document.getElementById('toggleNumbers');
+    const selectedList = document.getElementById('selectedList');
+    const itemsCount = document.getElementById('itemsCount');
+    const taxTotal = document.getElementById('taxTotal');
+    const grandTotal = document.getElementById('grandTotal');
+    const clearBtn = document.getElementById('clearBtn');
+
+    const PRECO_INGRESSO = 34.00;
+    const PRECO_TAXA = 4.50;
+    const selecionados = new Set();
+
+    const wheelchairIcon = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="5" r="2"/><path d="M10 9v6h6l2 5"/><path d="M14 15a5 5 0 1 1-6-4.9"/></svg>`;
+
+    const fileiras = [
+      { fila: 13, qtd: 18 },
+      { fila: 12, qtd: 16 },
+      { fila: 11, qtd: 16 },
+      { fila: 10, qtd: 16 },
+      { fila: 9,  qtd: 16 },
+      { fila: 8,  qtd: 16 },
+      { fila: 7,  qtd: 16 },
+      { fila: 6,  qtd: 16 },
+      { fila: 5,  qtd: 16 },
+      { fila: 4,  qtd: 0  },
+      { fila: 3,  qtd: 14 },
+      { fila: 2,  qtd: 14 },
+      { fila: 1,  qtd: 12, cadeirantes: [3, 4, 9, 10] }
+    ];
+
+    function montarSala() {
+      fileiras.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'seat-row';
+
+        const numEsq = document.createElement('span');
+        numEsq.className = 'row-number';
+        numEsq.textContent = item.fila;
+
+        const numDir = document.createElement('span');
+        numDir.className = 'row-number';
+        numDir.textContent = item.fila;
+
+        const line = document.createElement('div');
+        line.className = 'row-seats';
+
+        if (item.qtd === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'row-empty';
+          line.appendChild(empty);
+        } else {
+          for (let i = 1; i <= item.qtd; i++) {
+            const id = `F${item.fila}-${i}`;
+            const isCadeirante = item.cadeirantes && item.cadeirantes.includes(i);
+
+            const btn = document.createElement('button');
+            btn.className = isCadeirante ? 'seat wheelchair' : 'seat';
+            btn.innerHTML = isCadeirante ? wheelchairIcon : `<span class="seat-num">${i}</span>`;
+
+            btn.addEventListener('click', () => {
+              if (selecionados.has(id)) {
+                selecionados.delete(id);
+                btn.classList.remove('selected');
+              } else {
+                selecionados.add(id);
+                btn.classList.add('selected');
+              }
+              atualizarResumo();
+            });
+
+            line.appendChild(btn);
+          }
+        }
+
+        row.appendChild(numEsq);
+        row.appendChild(line);
+        row.appendChild(numDir);
+        seatsGrid.appendChild(row);
+      });
+    }
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function atualizarResumo() {
+      selectedList.innerHTML = '';
+      selecionados.forEach(id => {
+        const badge = document.createElement('span');
+        badge.className = 'seat-badge';
+        badge.textContent = id;
+        selectedList.appendChild(badge);
+      });
+
+      const qtd = selecionados.size;
+      itemsCount.textContent = qtd;
+      taxTotal.textContent = formatarMoeda(qtd * PRECO_TAXA);
+      grandTotal.textContent = formatarMoeda(qtd * (PRECO_INGRESSO + PRECO_TAXA));
+    }
+
+    toggleNumbers.addEventListener('change', (e) => {
+      seatsGrid.classList.toggle('show-numbers', e.target.checked);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      selecionados.clear();
+      document.querySelectorAll('.seat.selected').forEach(s => s.classList.remove('selected'));
+      atualizarResumo();
+    });
+
+    montarSala();
+  </script>
+</body>
+</html>
