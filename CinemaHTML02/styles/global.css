@@ -1,0 +1,37 @@
+/* Todas as variáveis do projeto ficam aqui */
+:root{
+  /* cores */
+  --fundo:#04122b;
+  --fundo-escuro:#020b1c;
+  --painel:#081c3d;
+  --linha:#16315f;
+  --azul:#2f6bff;
+  --roxo:#6a3df0;
+  --roxo-escuro:#4b2ec2;
+  --cinza-botao:#3a4a66;
+  --texto:#e8eefc;
+  --suave:#8fa3c8;
+  --alerta:#f2a20c;
+
+  /* tipografia */
+  --fonte:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --fs-pequeno:10px;
+  --fs-base:14px;
+  --fs-titulo:18px;
+
+  /* formas e espaços */
+  --raio:6px;
+  --raio-pequeno:4px;
+  --espaco:14px;
+  --altura-header:48px;
+  --largura-desktop:1100px;
+  /* margem lateral: no mínimo 32px da borda; em telas largas centraliza o conteúdo */
+  --margem-minima:32px;
+  --margem-lateral:max(var(--margem-minima), calc((100vw - var(--largura-desktop)) / 2));
+  --altura-logo:30px;
+  --largura-anuncio:240px;
+  --altura-max-anuncio:56px;
+
+  /* imagens (caminhos relativos a esta pasta css/) */
+  --img-hero-fundo:url("../images/hero-bg.svg");
+}
